@@ -350,16 +350,18 @@ const CodingBackground = () => {
     let currentChar = 0;
     let typedText = [];
 
-    const fontSize = 14;
-    const lineHeight = fontSize * 1.6;
-
     const typeCode = () => {
       ctx.fillStyle = '#0d0d0d';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = fontSize + 'px monospace';
+      
+      const isMobile = window.innerWidth < 768;
+      const currentFontSize = isMobile ? 12 : 14;
+      const currentLineHeight = currentFontSize * 1.6;
+      
+      ctx.font = currentFontSize + 'px monospace';
 
-      const maxLines = Math.floor(canvas.height / lineHeight) - 1;
-      const startY = lineHeight;
+      const maxLines = Math.floor(canvas.height / currentLineHeight) - 1;
+      const startY = currentLineHeight;
 
       // Dim already-typed lines
       typedText.forEach((line, i) => {
@@ -373,13 +375,13 @@ const CodingBackground = () => {
         } else {
           ctx.fillStyle = '#007722';
         }
-        ctx.fillText(line, 20, startY + i * lineHeight);
+        ctx.fillText(line, 20, startY + i * currentLineHeight);
       });
 
       if (currentLine < codeLines.length) {
         const currentStr = codeLines[currentLine].substring(0, currentChar);
         ctx.fillStyle = '#00ff41';
-        ctx.fillText(currentStr + (Math.floor(Date.now() / 400) % 2 === 0 ? '█' : ' '), 20, startY + typedText.length * lineHeight);
+        ctx.fillText(currentStr + (Math.floor(Date.now() / 400) % 2 === 0 ? '█' : ' '), 20, startY + typedText.length * currentLineHeight);
 
         // Type 3 characters per tick for speed
         if (currentChar < codeLines[currentLine].length) {
@@ -395,7 +397,7 @@ const CodingBackground = () => {
       } else {
         // All lines typed — pause 6s then restart
         ctx.fillStyle = '#00ff41';
-        ctx.fillText('█', 20, startY + typedText.length * lineHeight);
+        ctx.fillText('█', 20, startY + typedText.length * currentLineHeight);
         setTimeout(() => {
           currentLine = 0;
           currentChar = 0;
@@ -516,17 +518,21 @@ LinkedIn: linkedin.com/in/chandrateja5227`,
 
 const WelcomeMessage = () => (
   <div style={{ marginBottom: '1.5rem' }}>
-    <pre style={{ color: 'var(--term-text)', fontSize: '0.9rem', lineHeight: '1.2' }}>
-      {`  ____ _                     _           _        _       
+    <div className="ascii-art-container">
+      <pre style={{ color: 'var(--term-text)', fontSize: '0.9rem', lineHeight: '1.2' }}>
+        {`  ____ _                     _           _        _       
  / ___| |__   __ _ _ __   __| |_ __ __ _| |_ ___ (_) __ _ 
 | |   | '_ \\ / _\` | '_ \\ / _\` | '__/ _\` | __/ _ \\| |/ _\` |
 | |___| | | | (_| | | | | (_| | | | (_| | ||  __/| | (_| |
  \\____|_| |_|\\__,_|_| |_|\\__,_|_|  \\__,_|\\__\\___|/ |\\__,_|
                                                |__/       `}
-    </pre>
+      </pre>
+    </div>
     <br />
-    <p>Welcome to Chandrateja OS v1.0.0</p>
-    <p>Type <span style={{ color: '#fff', fontWeight: 'bold' }}>'help'</span> to see a list of available commands.</p>
+    <div className="output">
+{`Welcome to Chandrateja OS v1.0.0
+Type 'help' to see a list of available commands.`}
+    </div>
   </div>
 );
 

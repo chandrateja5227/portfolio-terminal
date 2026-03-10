@@ -171,6 +171,7 @@ body::after {
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.5rem;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
 }
 
 .prompt-user {
@@ -229,4 +230,86 @@ body::after {
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .terminal-container {
+    height: 95vh;
+    border-radius: 4px;
+  }
+
+  .terminal-body {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .mac-buttons {
+    gap: 0.3rem;
+  }
+
+  .mac-btn {
+    width: 10px;
+    height: 10px;
+  }
+
+  .prompt-user {
+    font-size: 0.85rem;
+  }
+
+  .output {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-body {
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .prompt-user {
+    font-size: 0.7rem;
+  }
+
+  .prompt-dir {
+    margin-right: 0.2rem;
+  }
+
+  .terminal-title {
+    font-size: 0.7rem;
+  }
+  
+  /* Scale down the ASCII art for iPhone SE width */
+  .ascii-art-container pre {
+    font-size: 0.6rem !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* ASCII Art Overflow Prevention */
+.ascii-art-container {
+  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 1rem;
+}
+
+.ascii-art-container pre {
+  margin: 0;
+  display: inline-block; /* Ensure it respects the container's scroll */
+  min-width: 100%;
+}
+
+.ascii-art-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ascii-art-container::-webkit-scrollbar-thumb {
+  background: var(--term-text-dim);
+  border-radius: 2px;
 }
