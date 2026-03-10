@@ -1,0 +1,232 @@
+:root {
+  --term-bg: #0d0d0d;
+  --term-text: #00ff41;
+  --term-text-dim: #008f11;
+  --term-window-bg: #1c1c1e;
+  --term-header-bg: #2d2d2f;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--term-bg);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background Canvases & Elements */
+.bg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#matrix-canvas {
+  opacity: 0.3;
+}
+
+#stars-canvas {
+  opacity: 0.5;
+  background-color: var(--term-bg);
+}
+
+#particles-canvas {
+  opacity: 0.4;
+  background-color: var(--term-bg);
+}
+
+#nexus-canvas {
+  opacity: 0.4;
+  background-color: var(--term-bg);
+}
+
+#coding-canvas {
+  pointer-events: none;
+}
+
+.grid-bg {
+  perspective: 500px;
+  overflow: hidden;
+  background-color: var(--term-bg);
+}
+
+.grid-plane {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  bottom: -50%;
+  left: -50%;
+  background-image: 
+    linear-gradient(var(--term-text) 1px, transparent 1px),
+    linear-gradient(90deg, var(--term-text) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.2;
+  transform: rotateX(75deg);
+  animation: grid-move 2.5s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { transform: rotateX(75deg) translateY(0); }
+  100% { transform: rotateX(75deg) translateY(50px); }
+}
+
+/* CRT Scanline Effect Overlay */
+body::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.terminal-container {
+  width: 100%;
+  max-width: 900px;
+  height: 85vh;
+  background-color: var(--term-window-bg);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 65, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.terminal-header {
+  height: 2rem;
+  background-color: var(--term-header-bg);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-bottom: 1px solid #000;
+}
+
+.mac-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mac-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.btn-close { background-color: #ff5f56; }
+.btn-min { background-color: #ffbd2e; }
+.btn-max { background-color: #27c93f; }
+
+.terminal-title {
+  flex-grow: 1;
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+.terminal-body {
+  flex-grow: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: var(--term-bg);
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 8px;
+}
+.terminal-body::-webkit-scrollbar-track {
+  background: var(--term-window-bg);
+}
+.terminal-body::-webkit-scrollbar-thumb {
+  background: var(--term-text-dim);
+  border-radius: 4px;
+}
+
+.prompt {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.prompt-user {
+  color: #00ff41;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.prompt-dir {
+  color: #008f11;
+  margin-right: 0.5rem;
+}
+
+.command-input-wrapper {
+  flex-grow: 1;
+  display: flex;
+}
+
+.command-input {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  width: 100%;
+  outline: none;
+  caret-color: var(--term-text);
+}
+
+.output {
+  margin-bottom: 1.5rem;
+  white-space: pre-wrap;
+  color: #ccc;
+}
+
+.output-title {
+  color: var(--term-text);
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.output-link {
+  color: #4da6ff;
+  text-decoration: underline;
+}
+
+.output-link:hover {
+  color: #80c1ff;
+}
+
+/* Blinking Cursor for manual effect if needed */
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
